@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tutorial Dashboard</title>
+
+<style>
+
+/* ===== DESIGN SYSTEM ===== */
+:root {
+    --bg: #f4f7fb;
+    --sidebar: #0f172a;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+}
+
+/* ===== GLOBAL ===== */
+body{
+    margin:0;
+    font-family:Segoe UI,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ===== LAYOUT ===== */
+.app{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    height:100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    background:var(--sidebar);
+    color:white;
+    padding:20px;
+    overflow-y:auto;
+}
+
+.sidebar h2{
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+.day-btn{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+    border:none;
+    background:transparent;
+    color:white;
+    text-align:left;
+    cursor:pointer;
+    border-radius:8px;
+    transition:0.2s;
+}
+
+.day-btn:hover,
+.day-btn.active{
+    background:rgba(255,255,255,0.1);
+}
+
+/* ===== MAIN ===== */
+.main{
+    padding:30px;
+    overflow-y:auto;
+}
+
+.header h1{
+    margin:0;
+    font-size:1.8rem;
+}
+
+.header p{
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:15px;
+    transition:0.2s;
+}
+
+.card:hover{
+    border-color:var(--accent);
+    transform:translateY(-2px);
+}
+
+.card h3{
+    margin:0 0 10px;
+}
+
+.category{
+    font-size:0.8rem;
+    color:white;
+    background:var(--accent);
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:6px;
+    margin-bottom:10px;
+}
+
+.description{
+    color:var(--muted);
+    font-size:0.95rem;
+    line-height:1.6;
+    white-space:pre-line;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:900px){
+.app{
+grid-template-columns:1fr;
+}
+.sidebar{
+display:flex;
+overflow-x:auto;
+}
+.day-btn{
+min-width:220px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+<h2>📘 Tutorials</h2>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+<div class="header">
+<h1 id="dayTitle">Welcome</h1>
+<p>Select a day to view topics</p>
+</div>
+
+<div id="content"></div>
+</div>
+
+</div>
+
+<script>
+
+const tutorialData = [
+
+{
+day:"Day 1 - HTML Basics",
+topics:[
+{
+title:"HTML Introduction",
+category:"HTML",
+description:`HTML (HyperText Markup Language) is the standard markup language for creating web pages. It defines the structure of your web page and its content.
+
+HTML is used with:
+CSS - for styling
+JavaScript - for interactivity
+
+Essential Tags:
+&lt;html&gt; : Root element
+&lt;head&gt; : Meta information
+&lt;title&gt; : Page title
+&lt;body&gt; : Visible content
+&lt;h1&gt; to &lt;h6&gt; : Headings
+&lt;p&gt; : Paragraph
+&lt;a&gt; : Hyperlink
+&lt;img&gt; : Image
+&lt;sup&gt; and &lt;sub&gt; : Superscript and subscript
+
+Basic Example:
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p&gt;This is my first page&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+Attributes:
+href : link address
+src : image path
+alt : alternate text
+id : unique identifier
+class : group selector
+
+Formatting Tags:
+&lt;b&gt; Bold
+&lt;i&gt; Italic
+&lt;u&gt; Underline
+&lt;mark&gt; Highlight
+&lt;br&gt; Line break
+&lt;hr&gt; Horizontal line
+
+HTML Comments:
+&lt;!-- comment --&gt;
+
+Advantages of HTML:
+1. Easy to learn
+2. Works in all browsers
+3. Creates webpage structure
+4. Supports multimedia
+5. Free and open standard`
+}
+]
+},
+{
+day:"Day 2 - Lists & Navigation",
+topics:[
+{
+title:"Lists",
+category:"HTML Lists",
+description:`Ordered List &lt;ol&gt;
+Unordered List &lt;ul&gt;
+List Item &lt;li&gt;
+
+Used for menus, steps, and item grouping.
+
+Example Ordered List:
+&lt;ol&gt;
+&lt;li&gt;Step 1&lt;/li&gt;
+&lt;li&gt;Step 2&lt;/li&gt;
+&lt;li&gt;Step 3&lt;/li&gt;
+&lt;/ol&gt;
+
+Example Unordered List:
+&lt;ul&gt;
+&lt;li&gt;Apple&lt;/li&gt;
+&lt;li&gt;Banana&lt;/li&gt;
+&lt;li&gt;Mango&lt;/li&gt;
+&lt;/ul&gt;`
+},
+{
+title:"Navigation",
+category:"Links",
+description:`&lt;a href=""&gt; is used to move between pages.
+
+Example:
+Home | About | Contact
+
+Page Navigation Example:
+&lt;a href="index.html"&gt;Home&lt;/a&gt;
+&lt;a href="about.html"&gt;About&lt;/a&gt;
+&lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+
+Open in New Tab:
+&lt;a href="https://google.com" target="_blank"&gt;Google&lt;/a&gt;
+
+Used for connecting pages and websites.`
+}
+]
+},
+{
+day:"Day 3 - Forms",
+topics:[
+{
+title:"HTML Forms",
+category:"Forms",
+description:`Forms collect user input from users.
+
+Important Tags:
+&lt;form&gt;
+&lt;input&gt;
+&lt;textarea&gt;
+&lt;select&gt;
+&lt;option&gt;
+&lt;button&gt;
+
+Common Input Types:
+text
+password
+email
+number
+radio
+checkbox
+date
+submit
+
+Used in:
+Login Page
+Registration Form
+Feedback Form
+Contact Form
+
+Example:
+
+&lt;form&gt;
+Name:
+&lt;input type="text" placeholder="Enter Name"&gt;
+
+Email:
+&lt;input type="email" placeholder="Enter Email"&gt;
+
+Password:
+&lt;input type="password" placeholder="Enter Password"&gt;
+
+Gender:
+&lt;input type="radio" name="g"&gt; Male
+&lt;input type="radio" name="g"&gt; Female
+
+Course:
+&lt;input type="checkbox"&gt; HTML
+&lt;input type="checkbox"&gt; CSS
+
+Message:
+&lt;textarea&gt;&lt;/textarea&gt;
+
+&lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+Form Attributes:
+action : where data goes
+method : GET / POST
+required : mandatory field
+placeholder : hint text`
+}
+]
+},{
+day:"Day 4 - Tables",
+topics:[
+{
+title:"HTML Tables",
+category:"Tables",
+description:`HTML Tables
+
+HTML tables allow web developers to arrange data into rows and columns.
+
+Table Structure:
+&lt;table&gt; : Defines the table
+&lt;tr&gt; : Defines a row in a table
+&lt;th&gt; : Defines a header cell in a table
+&lt;td&gt; : Defines a standard cell in a table
+
+Attributes:
+colspan : Makes a cell span multiple columns
+rowspan : Makes a cell span multiple rows respectively
+
+Live Table Example:
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; text-align:center;">
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Course</th>
+</tr>
+
+<tr>
+<td>Nikhil</td>
+<td>21</td>
+<td>HTML</td>
+</tr>
+
+<tr>
+<td>Rahul</td>
+<td>22</td>
+<td>CSS</td>
+</tr>
+
+<tr>
+<td colspan="3">Student Details</td>
+</tr>
+</table>`
+}
+]
+},
+{
+day:"Day 5 - CSS",
+topics:[
+{
+title:"CSS Basics",
+category:"CSS",
+description:`CSS (Cascading Style Sheets) is used to style HTML webpages.
+
+CSS can change:
+Text Color
+Background Color
+Font Size
+Border
+Padding
+Margin
+Width / Height
+
+Ways to Apply CSS:
+1. Inline CSS
+2. Internal CSS
+3. External CSS
+
+Example:
+
+&lt;p style="color:red;"&gt;Hello World&lt;/p&gt;
+
+Live Example:
+
+<div style="background:#2563eb; color:white; padding:15px; border-radius:8px;">
+Styled Box using CSS
+</div>
+
+Selectors:
+element selector
+.class selector
+#id selector
+
+Benefits:
+1. Attractive webpages
+2. Reusable styles
+3. Better layout design`
+},
+{
+title:"CSS Tables",
+category:"CSS",
+description:`CSS can improve table appearance.
+
+Example Styled Table:
+
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; text-align:center;">
+<tr style="background:#2563eb; color:white;">
+<th>Name</th>
+<th>Course</th>
+</tr>
+
+<tr>
+<td>Nikhil</td>
+<td>HTML</td>
+</tr>
+
+<tr>
+<td>Rahul</td>
+<td>CSS</td>
+</tr>
+</table>
+
+Used for records, reports and dashboards.`
+}
+]
+},
+
+{
+day:"Day 6 - Bootstrap",
+topics:[
+{
+title:"Bootstrap Intro",
+category:"Bootstrap",
+description:`Bootstrap is a CSS framework used to build responsive websites quickly.
+
+Ready Classes:
+container
+row
+col
+btn
+card
+table
+navbar
+
+Benefits:
+1. Mobile Friendly
+2. Fast Development
+3. Responsive Grid System
+4. Ready Components
+
+Example Button:
+
+<button style="background:#0d6efd; color:white; border:none; padding:10px 16px; border-radius:6px;">
+Bootstrap Button
+</button>`
+},
+{
+title:"Components",
+category:"Bootstrap",
+description:`Popular Bootstrap Components:
+
+Navbar
+Cards
+Buttons
+Alerts
+Modal
+Carousel
+
+Live Card Example:
+
+<div style="border:1px solid #ddd; border-radius:10px; padding:15px; background:white;">
+<h3 style="margin:0;">Card Title</h3>
+<p>This is a Bootstrap style card.</p>
+<button style="background:#198754; color:white; border:none; padding:8px 14px; border-radius:6px;">
+Read More
+</button>
+</div>`
+}
+]
+},
+{
+day:"Day 7 - DOM",
+topics:[
+{
+title:"DOM Access",
+category:"JavaScript DOM",
+description:`DOM stands for Document Object Model.
+
+JavaScript uses DOM to access and control HTML elements.
+
+Common Methods:
+getElementById()
+getElementsByClassName()
+getElementsByTagName()
+querySelector()
+querySelectorAll()
+
+Live Example:
+
+<input type="text" id="nameBox" placeholder="Enter Name">
+<button onclick="document.getElementById('demo').innerHTML=document.getElementById('nameBox').value">
+Show
+</button>
+
+<p id="demo"></p>
+
+Uses:
+1. Read input values
+2. Change text
+3. Change styles
+4. Handle events`
+},
+{
+title:"Dynamic UI",
+category:"DOM",
+description:`JavaScript can update webpage content instantly.
+
+Live Example:
+
+<button onclick="this.innerHTML='Clicked!'">
+Click Me
+</button>
+
+<p onclick="this.style.color='red'">
+Click this text to change color
+</p>
+
+Other DOM Actions:
+innerHTML
+style.color
+value
+src
+
+Used in:
+Forms
+Games
+Dashboards
+Interactive websites`
+}
+]
+},
+{
+day:"Day 8 - JS Basics",
+topics:[
+{
+title:"Variables",
+category:"JavaScript",
+description:`JavaScript variables are used to store data values.
+
+Types of Variables:
+var   : Function scope variable
+let   : Block scope variable
+const : Constant value
+
+Examples:
+var age = 21;
+let name = "Nikhil";
+const pi = 3.14;
+
+Rules:
+1. Cannot start with number
+2. Case sensitive
+3. Use meaningful names
+
+Data Types:
+String
+Number
+Boolean
+Array
+Object
+Null
+Undefined
+
+Used to store values in programs.`
+},
+{
+title:"Conditions & Loops",
+category:"JavaScript",
+description:`Conditions are used for decision making.
+
+Types of Conditions:
+if
+else
+else if
+switch
+
+Loops are used to repeat statements multiple times.
+
+Types of Loops:
+for
+while
+do while
+
+Uses of Conditions:
+1. Validation
+2. Age checking
+3. Login checking
+
+Uses of Loops:
+1. Print numbers
+2. Repeating tasks
+3. Calculations
+4. Data processing`
+}
+]
+},
+{
+day:"Day 9 - JS programs",
+topics:[
+{
+title:"Mean & Median Calculator",
+category:"HTML CSS JS",
+description:`Mean & Median Calculator
+
+Uses HTML, CSS and JavaScript to calculate statistical values.
+
+Mathematical Operations in JS:
+
+JavaScript provides the Math object for mathematical tasks, and arrays can be manipulated to compute statistics.
+
+Mean (Average):
+Calculated by summing all numbers in an array and dividing by the array's length.
+
+Formula:
+Mean = Total Sum / Number of Values
+
+Median:
+The middle value of a sorted array.
+
+If the array has an even number of elements, the median is the average of the two middle elements.
+
+Important Concepts:
+Array input
+split()
+map(Number)
+sort()
+length
+Math operations
+
+Example Data:
+10, 20, 30, 40, 50
+
+Mean = 30
+Median = 30`
+},
+{
+title:"Building a Functional Calculator",
+category:"JavaScript",
+description:`A calculator application tests your ability to handle multiple events and maintain state.
+
+Key Mechanisms:
+
+State Management:
+Keeping track of the current input string or numbers being operated on.
+
+Evaluation:
+Computing the result of a mathematical string.
+
+Note:
+Using eval() is common in simple tutorials but generally avoided in production due to security risks.
+
+Safer Alternative:
+Parsing the string manually.
+
+Grid Layouts:
+Using CSS Grid to perfectly align calculator buttons into rows and columns.
+
+Concepts Used:
+Buttons
+onclick events
+Display screen
+Operators (+ - * /)
+Clear button
+Equal button
+
+Benefits:
+1. Event handling practice
+2. Logic building
+3. UI designing
+4. Real project practice`
+}
+]
+},
+{
+day:"Day 10 - Profile Portfolio Building",
+topics:[
+{
+title:"Building a Complete Portfolio",
+category:"HTML CSS JS",
+description:`Building a Complete Portfolio
+
+Combining HTML structure, CSS styling, and JavaScript logic to create a cohesive, interactive web application.
+
+Core Components:
+
+Hero Section:
+The topmost section of a website designed to grab attention immediately.
+
+Usually includes:
+Name
+Title
+Profile image
+Call to action button
+
+Navigation:
+Sticky or fixed navigation bars help users move through a single-page application easily.
+
+Common Links:
+Home
+About
+Skills
+Projects
+Contact
+
+Responsive Design:
+Ensuring the layout looks good on desktops, tablets, and mobile devices using CSS Media Queries or frameworks like Bootstrap.
+
+Used For:
+Mobile friendly websites
+Flexible layouts
+Better user experience
+
+Typing Effects:
+Using JavaScript setTimeout() or setInterval() to create dynamic text animations.
+
+
+
+Technologies Used:
+HTML for structure
+CSS for design
+JavaScript for interactivity
+
+`
+},
+{
+title:"Portfolio Sections",
+category:"Website Structure",
+description:`Common Portfolio Sections:
+
+1. Home Section
+2. About Me
+3. Skills
+4. Projects
+5. Contact Form
+6. Footer
+
+Best Practices:
+Clean UI
+Fast loading
+Responsive design
+Simple navigation
+Professional look`
+}
+]
+},
+];
+
+/* ===== SIDEBAR ===== */
+function renderSidebar(){
+const sidebar=document.getElementById("sidebar");
+
+tutorialData.forEach((day,index)=>{
+const btn=document.createElement("button");
+btn.className="day-btn";
+btn.innerText=day.day;
+
+btn.onclick=()=>{
+document.querySelectorAll(".day-btn").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+showDay(index);
+};
+
+sidebar.appendChild(btn);
+});
+}
+
+/* ===== SHOW CONTENT ===== */
+function showDay(index){
+const day=tutorialData[index];
+document.getElementById("dayTitle").innerText=day.day;
+
+let html="";
+
+day.topics.forEach(topic=>{
+html+=`
+<div class="card">
+<h3>${topic.title}</h3>
+<div class="category">${topic.category}</div>
+<div class="description">${topic.description}</div>
+</div>
+`;
+});
+
+document.getElementById("content").innerHTML=html;
+}
+
+/* ===== INIT ===== */
+renderSidebar();
+document.querySelectorAll(".day-btn")[0].classList.add("active");
+showDay(0);
+
+</script>
+
+</body>
+</html>
